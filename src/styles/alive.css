@@ -1,0 +1,86 @@
+/* The portal's motion and brand layer: things arrive gently, respond to touch, and the ResQ mark sits quietly
+   behind key moments. All motion stops under prefers-reduced-motion (base.css). */
+
+/* Arrive: content fades up in order. Give children style="--i: n" for a stagger. */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.rise { animation: rise 520ms var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.rise-in > * { animation: rise 520ms var(--ease) backwards; }
+.rise-in > *:nth-child(2) { animation-delay: 60ms; }
+.rise-in > *:nth-child(3) { animation-delay: 120ms; }
+.rise-in > *:nth-child(4) { animation-delay: 180ms; }
+.rise-in > *:nth-child(5) { animation-delay: 240ms; }
+.rise-in > *:nth-child(6) { animation-delay: 300ms; }
+.rise-in > *:nth-child(n + 7) { animation-delay: 340ms; }
+
+/* Respond: cards and tiles lift a little under the pointer and press in when tapped. */
+.lift { transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color var(--t-fast) var(--ease); }
+@media (hover: hover) {
+  .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+}
+.lift:active { transform: translateY(0) scale(0.985); }
+
+/* Photos ease in once loaded, and zoom a touch on hover inside a lifting card. */
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--surface-2); }
+@media (hover: hover) {
+  .lift .photo { transition: transform 600ms var(--ease); }
+  .lift:hover .photo { transform: scale(1.04); }
+}
+
+/* The ResQ mark as a watermark. */
+.wm { position: absolute; pointer-events: none; z-index: 0; display: block; line-height: 0; }
+.wm-ink { color: var(--text); opacity: 0.045; }
+.wm-color { opacity: 0.11; }
+:root[data-theme='dark'] .wm-ink { opacity: 0.07; }
+:root[data-theme='dark'] .wm-color { opacity: 0.16; }
+@keyframes wm-turn { to { transform: rotate(360deg); } }
+.wm-spin svg { animation: wm-turn 90s linear infinite; }
+
+/* A soft pulse for "now" markers (the current step, a live status). */
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 32%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.pulse { animation: pulse-ring 1.8s var(--ease) infinite; }
+
+/* Bars that fill when they arrive (trackers, progress). */
+@keyframes fill { from { transform: scaleX(0); } }
+.fill { transform-origin: left center; animation: fill 700ms var(--ease) both; animation-delay: calc(var(--i, 0) * 120ms + 200ms); }
+
+/* Every page carries the ResQ mark, large and faint, in its top corner (pages with their own mark opt out). */
+.page:not(.home):not(.guide) { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20107.77%20107.77%22%3E%3Cg%20fill%3D%22%23181962%22%20fill-opacity%3D%220.04%22%3E%3Cpath%20d%3D%22M107.77%2C64.66H86.22V43.11H102A43%2C43%2C0%2C0%2C1%2C107.77%2C64.66Z%22/%3E%3Cpath%20d%3D%22M102%2C43.11H64.66V21.55A43.1%2C43.1%2C0%2C0%2C1%2C102%2C43.11Z%22/%3E%3Cpath%20d%3D%22M64.66%2C64.66H86.22A43.23%2C43.23%2C0%2C0%2C1%2C64.66%2C102V64.66Z%22/%3E%3Cpath%20d%3D%22M64.66%2C86.22V102a43%2C43%2C0%2C0%2C1-21.55%2C5.76V86.22Z%22/%3E%3Cpath%20d%3D%22M64.66%2C0V21.55H43.11V5.76A43%2C43%2C0%2C0%2C1%2C64.66%2C0Z%22/%3E%3Cpath%20d%3D%22M43.11%2C64.66V86.22a43%2C43%2C0%2C0%2C1-21.56-5.76A43.65%2C43.65%2C0%2C0%2C1%2C5.76%2C64.66H43.11Z%22/%3E%3Cpath%20d%3D%22M43.11%2C21.55V43.11H21.55A43%2C43%2C0%2C0%2C1%2C34.18%2C12.62a43.57%2C43.57%2C0%2C0%2C1%2C8.93-6.86Z%22/%3E%3Cpath%20d%3D%22M21.55%2C43.11V64.66H5.76A43%2C43%2C0%2C0%2C1%2C0%2C43.11Z%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right -70px top -40px / 280px 280px; }
+:root[data-theme='dark'] .page:not(.home):not(.guide) { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20107.77%20107.77%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M107.77%2C64.66H86.22V43.11H102A43%2C43%2C0%2C0%2C1%2C107.77%2C64.66Z%22/%3E%3Cpath%20d%3D%22M102%2C43.11H64.66V21.55A43.1%2C43.1%2C0%2C0%2C1%2C102%2C43.11Z%22/%3E%3Cpath%20d%3D%22M64.66%2C64.66H86.22A43.23%2C43.23%2C0%2C0%2C1%2C64.66%2C102V64.66Z%22/%3E%3Cpath%20d%3D%22M64.66%2C86.22V102a43%2C43%2C0%2C0%2C1-21.55%2C5.76V86.22Z%22/%3E%3Cpath%20d%3D%22M64.66%2C0V21.55H43.11V5.76A43%2C43%2C0%2C0%2C1%2C64.66%2C0Z%22/%3E%3Cpath%20d%3D%22M43.11%2C64.66V86.22a43%2C43%2C0%2C0%2C1-21.56-5.76A43.65%2C43.65%2C0%2C0%2C1%2C5.76%2C64.66H43.11Z%22/%3E%3Cpath%20d%3D%22M43.11%2C21.55V43.11H21.55A43%2C43%2C0%2C0%2C1%2C34.18%2C12.62a43.57%2C43.57%2C0%2C0%2C1%2C8.93-6.86Z%22/%3E%3Cpath%20d%3D%22M21.55%2C43.11V64.66H5.76A43%2C43%2C0%2C0%2C1%2C0%2C43.11Z%22/%3E%3C/g%3E%3C/svg%3E"); }
+@media (max-width: 599px) { .page:not(.home):not(.guide) { background-size: 200px 200px; background-position: right -60px top -30px; } }
+
+/* Pages arrive: each block fades up in turn. */
+.page > * { animation: rise 480ms var(--ease) backwards; }
+.page > *:nth-child(2) { animation-delay: 50ms; }
+.page > *:nth-child(3) { animation-delay: 100ms; }
+.page > *:nth-child(4) { animation-delay: 150ms; }
+.page > *:nth-child(5) { animation-delay: 200ms; }
+.page > *:nth-child(n + 6) { animation-delay: 240ms; }
+
+/* A page header led by a photo. */
+.ph-head { display: grid; gap: 16px; align-items: center; }
+.ph-img { display: block; height: 170px; border-radius: var(--r-xl); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow-1); }
+.ph-text { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 0; }
+@media (min-width: 720px) { .ph-head { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; } .ph-img { height: 160px; } }
+
+/* Booking rows: a small photo of the kind of scan, with the state as a dot. */
+.bk-ph { position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; overflow: visible; }
+.bk-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; background: var(--surface-2); }
+.bk-dot { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--n-fg); box-shadow: 0 0 0 3px var(--surface); }
+.bk-ph.t-progress .bk-dot { background: var(--p-fg); } .bk-ph.t-done .bk-dot { background: var(--d-fg); }
+.bk-ph.t-stopped .bk-dot { background: var(--s-fg); } .bk-ph.t-attention .bk-dot { background: var(--a-fg); }
+.bk-row { transition: background var(--t-fast) var(--ease); }
+.bk-row .row-chev { transition: transform var(--t-base) var(--ease); }
+.bk-row:hover .row-chev { transform: translateX(3px); }
+
+/* Place search (D144), used by Near and Saved places. */
+.place-chosen { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+.place-chosen > span { flex: 1; min-width: 0; }
+.place-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.place-row > .icon { flex: none; color: var(--muted); }
+.place-search .search { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+
+/* Choice pills, everywhere (people, filters). */
+.chip-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: var(--r-pill); padding: 6px 14px; font: 600 13.5px/1.2 var(--font-body); cursor: pointer; min-height: 38px; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.chip-btn:hover { background: var(--surface-2); }
+:root .chip-btn.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.people-pick { display: flex; flex-wrap: wrap; gap: 8px; }

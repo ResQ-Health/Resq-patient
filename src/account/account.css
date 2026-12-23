@@ -1,0 +1,45 @@
+.account { gap: 22px; }
+.acc-head { display: flex; align-items: center; gap: 16px; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 0; cursor: pointer; }
+.switch-row + .switch-row { border-top: 1px solid var(--line); padding-top: 12px; }
+.switch-row span { display: flex; flex-direction: column; gap: 2px; }
+.switch-row b { color: var(--text); }
+.switch-row small { color: var(--muted); font-size: 13.5px; }
+.switch-row input { appearance: none; flex: none; width: 50px; height: 30px; border-radius: 30px; background: var(--line-strong); position: relative; cursor: pointer; transition: background var(--t-fast); }
+.switch-row input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform var(--t-fast) var(--ease); }
+.switch-row input:checked { background: var(--d-fg); }
+.switch-row input:checked::after { transform: translateX(20px); }
+.switch-row input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.acc-foot { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.acc-photo { position: relative; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; flex: none; }
+.acc-photo-badge { position: absolute; right: -2px; bottom: -2px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 3px var(--surface); }
+.photo-sheet { align-items: center; }
+.photo-sheet > .btn { align-self: stretch; }
+.center { text-align: center; }
+.contact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.contact-row + .contact-row { padding-top: 12px; border-top: 1px solid var(--line); }
+.contact-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.contact-row b { overflow-wrap: anywhere; }
+.verified, .unverified { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; }
+.verified { color: var(--d-fg, var(--success)); }
+.unverified { color: var(--a-fg, var(--warning)); }
+.changes { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.changes li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.changes li .small { margin-left: auto; }
+
+/* Profile, variation 1 (D156): you on the left, everything else in three short lists on the right. Phones stack. */
+.acc-grid { display: grid; gap: 22px; align-items: start; }
+@media (min-width: 900px) { .acc-grid { grid-template-columns: 320px minmax(0, 1fr); gap: 32px; } }
+.acc-card { position: relative; overflow: hidden; padding: 26px 24px 22px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 4px; }
+.acc-card > * { position: relative; }
+.acc-wm { position: absolute !important; right: -60px; top: -60px; pointer-events: none; }
+.acc-card .acc-photo { align-self: flex-start; }
+.acc-name { margin: 14px 0 10px; font-size: 28px; line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.acc-facts { margin: 0 0 14px; }
+.acc-facts > div { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-top: 1px solid var(--line); }
+.acc-facts dt { font-size: 12.5px; color: var(--muted); }
+.acc-facts dd { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.acc-side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.acc-group { display: flex; flex-direction: column; gap: 10px; }
+.acc-group > .h4 { margin: 0 4px; }
+.acc-out { display: flex; gap: 8px; flex-wrap: wrap; }

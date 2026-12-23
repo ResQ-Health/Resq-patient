@@ -1,0 +1,150 @@
+/* Phone first. A tab bar under 900 px; from 900 the top bar carries the places. */
+.shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.main { flex: 1; min-width: 0; outline: none; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  padding-top: var(--safe-top);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+}
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); opacity: 0.6; }
+.topbar-in {
+  max-width: 1120px; margin: 0 auto; height: 60px; display: flex; align-items: center; gap: 20px;
+  padding: 0 calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left));
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); flex: none; border-radius: 10px; }
+.brand img { height: 30px; width: auto; display: block; }
+.brand-word { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; }
+.topnav { display: none; gap: 4px; }
+.topnav-a {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: var(--r-pill);
+  color: var(--body); font-weight: 700; font-size: 14.5px; text-decoration: none;
+}
+.topnav-a:hover { background: var(--surface-2); color: var(--text); }
+.topnav-a.on { background: var(--tint); color: var(--tint-text); }
+.topbar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.topbar-book { display: none; text-decoration: none; }
+.topbar-me { border-radius: 50%; text-decoration: none; }
+.topbar-search { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
+.system-banners { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 0; max-width: 1120px; width: 100%; margin: 0 auto; }
+.system-banners:empty { display: none; }
+
+.page {
+  width: 100%; max-width: 1120px; margin: 0 auto;
+  padding: 20px calc(16px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(16px + var(--safe-left));
+  display: flex; flex-direction: column; gap: 22px;
+}
+.with-tabs:not(.bare) .page { padding-bottom: calc(118px + var(--safe-bottom)); }
+.page-narrow { max-width: 1040px; }
+.page-mid { max-width: 1040px; }
+.page-wide { max-width: 1040px; }
+/* One page width everywhere, lined up with the booking page (D154). Reading and typing stay a comfortable width. */
+.page .lead { max-width: 68ch; }
+.page-narrow .field, .page-narrow .form-grid, .page-narrow .pick-list { max-width: 640px; }
+
+/* Phone tab bar: a floating glass capsule */
+.tabbar {
+  position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+  padding: 10px calc(14px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  background: linear-gradient(to top, var(--bg) 40%, transparent);
+  transition: transform var(--t-base) var(--ease), opacity var(--t-base) var(--ease);
+}
+.kb-open .tabbar { transform: translateY(120%); opacity: 0; pointer-events: none; }
+.tab-capsule {
+  max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 64px; padding: 4px;
+  border-radius: var(--r-pill); background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--line);
+}
+.tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: var(--r-pill); color: var(--muted); font-size: 11px; font-weight: 700; text-decoration: none;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.tab.on { background: var(--tint); color: var(--tint-text); }
+.tab:active { transform: scale(0.96); }
+.tab-ic { position: relative; display: grid; }
+.tab-dot { position: absolute; top: -2px; right: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--badge); box-shadow: 0 0 0 2px var(--surface); }
+
+@media (min-width: 900px) {
+  .topbar-in { height: 68px; padding: 0 28px; }
+  .topnav { display: flex; }
+  .topbar-book { display: inline-flex; }
+  .topbar-search { display: none; }
+  .tabbar { display: none; }
+  .page { padding: 32px 28px 64px; gap: 26px; }
+  .with-tabs:not(.bare) .page { padding-bottom: 64px; }
+}
+@media print { .topbar, .tabbar, .system-banners { display: none !important; } }
+:root { --tabbar-h: 86px; }
+@media (min-width: 900px) { :root { --tabbar-h: 0px; } }
+@media (max-width: 360px) {
+  .topbar-end { gap: 4px; }
+  .topbar-end .btn-sm { padding-inline: 10px; }
+  .brand img, .brand svg { max-width: 76px; height: auto; }
+}
+@media (max-width: 300px) {
+  .brand img { height: 22px; width: auto; }
+  .topbar-search { width: 36px; height: 36px; }
+}
+@media (max-width: 300px) {
+  .topbar-in { padding-left: 10px; padding-right: 10px; gap: 6px; }
+}
+@media (max-width: 340px) {
+  .tabbar { padding-left: calc(6px + var(--safe-left)); padding-right: calc(6px + var(--safe-right)); }
+  .tab-capsule { padding: 2px; }
+  .tab { font-size: 10px; letter-spacing: -0.2px; overflow: hidden; }
+  .tab > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.topbar-bell { position: relative; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); flex: none; }
+.bell-n { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--badge); color: var(--on-badge); font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+@media (max-width: 360px) { .topbar-bell { width: 36px; height: 36px; } }
+@media (max-width: 300px) {
+  .topbar-bell, .topbar-search { width: 32px; height: 32px; }
+  .topbar-me .avatar, .topbar-me > * { width: 32px !important; height: 32px !important; }
+  .brand img { height: 20px; max-width: 60px; }
+}
+
+/* Search, always in reach (D139): a field in the header from 900 px, a bar pinned under the top bar on phones. */
+.find-link { text-decoration: none; }
+.topbar-find {
+  display: none; align-items: center; gap: 10px; height: 46px; width: min(340px, 30vw); padding: 0 6px 0 16px;
+  border-radius: var(--r-pill); background: var(--surface-2); color: var(--muted); font-size: 14.5px; font-weight: 600;
+  transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.topbar-find span:not(.find-go) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-find:hover { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--body); }
+.find-go { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); transition: transform var(--t-base) var(--ease); }
+.find-link:hover .find-go { transform: translateX(2px); }
+.topbar-row { max-width: 1120px; margin: 0 auto; padding: 2px calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left)); animation: rise 320ms var(--ease) backwards; }
+.find-pill {
+  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 16px; border-radius: var(--r-pill);
+  background: var(--surface); color: var(--muted); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line), var(--shadow-1);
+}
+.find-pill span:not(.find-go) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 900px) {
+  .topbar-find { display: flex; }
+  .topbar-row { display: none; }
+}
+
+/* Phones: search and notifications only; your account is a tab below (D151). Desktop keeps the photo. */
+@media (max-width: 899px) { .with-tabs .topbar-me { display: none; } }
+
+/* A referral's booking steps keep the referral look (D166): logo only, dotted background. */
+.ref-flow { min-height: 100dvh; background-color: #eaf3fb; background-image: radial-gradient(#c3d3e6 1.3px, transparent 1.4px); background-size: 24px 24px; padding-bottom: 40px; }
+[data-theme='dark'] .ref-flow { background-color: var(--bg); background-image: radial-gradient(#23264f 1.3px, transparent 1.4px); }
+.ref-flow-top { max-width: 1040px; margin: 0 auto; padding: calc(22px + var(--safe-top, 0px)) 20px 0; }
+.ref-flow-top a { display: inline-flex; }
+.ref-flow-top .logo-dark { display: none; }
+:root[data-theme='dark'] .ref-flow-top .logo-light { display: none; }
+:root[data-theme='dark'] .ref-flow-top .logo-dark { display: block; }
+.ref-flow .page { background: none; }
+.ref-flow .sort-bar { top: 0; }
+@media (min-width: 960px) { .ref-flow-top { padding-top: 40px; } }
+.ref-flow { --tabbar-h: 0px; }
+/* Line the logo up with the page below it (.page: 1040 px of content, 28 px padding on wide screens). */
+.ref-flow-top { padding-left: 16px; padding-right: 16px; }
+@media (min-width: 900px) { .ref-flow-top { max-width: 1040px; padding-left: 28px; padding-right: 28px; } }
+.ref-flow .res-head, .ref-flow .page.market { background: none; }

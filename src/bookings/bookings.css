@@ -1,0 +1,119 @@
+/* One booking, pay, cancel, change */
+.booking { gap: 20px; }
+.hi { border: 1.5px solid color-mix(in srgb, var(--a-fg) 30%, transparent); }
+.pay-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15.5px; }
+.pay-row b { font: 800 22px var(--font-display); color: var(--text); }
+.wait { display: flex; gap: 14px; align-items: flex-start; }
+.wait b { color: var(--text); font-size: 16px; }
+.wait-pulse { flex: none; width: 14px; height: 14px; margin-top: 5px; border-radius: 50%; background: var(--p-fg); box-shadow: 0 0 0 0 color-mix(in srgb, var(--p-fg) 50%, transparent); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.when { display: flex; flex-direction: column; gap: 14px; }
+.when-top { display: flex; gap: 14px; align-items: center; }
+.when-date { flex: none; width: 58px; height: 62px; border-radius: 16px; background: var(--tint); color: var(--tint-text); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.when-date b { font: 800 24px/1 var(--font-display); }
+.when-date small { font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.when-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.when-acts .btn, .when-acts a.btn { text-decoration: none; }
+.more-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.alts { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.alt { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; }
+.alt + .alt { border-top: 1px solid var(--line); }
+.alt-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.alt-main b { color: var(--text); }
+.alt-main .muted { font-size: 13.5px; }
+.alt-next { display: inline-flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.alt-end { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.alt-end b { color: var(--text); }
+.refund-top { display: flex; align-items: center; gap: 10px; color: var(--d-fg); }
+.refund-top h2 { color: var(--text); }
+.refund-steps { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.refund-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.refund-steps li span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; color: var(--surface); }
+.refund-steps li.done { color: var(--text); }
+.refund-steps li.done span { background: var(--d-fg); border-color: var(--d-fg); }
+.probs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.probs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.probs b { color: var(--text); }
+.probs .chip { grid-row: span 2; align-self: center; }
+.demo { border: 1.5px dashed var(--line-strong); border-radius: var(--r-md); padding: 10px 14px; color: var(--muted); font-size: 14px; }
+.demo summary { cursor: pointer; font-weight: 700; }
+.demo-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.pay { gap: 18px; }
+.pay-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pay-safe { display: flex; align-items: center; gap: 6px; justify-content: center; text-align: center; }
+.pay-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 40px 0 10px; }
+.pay-state .lead { max-width: 42ch; }
+.pay-tick { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--d-bg); color: var(--d-fg); animation: pop 420ms var(--ease); }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@media (max-width: 340px) { .more-acts > * { flex: 1 1 100%; min-width: 0; white-space: normal; } }
+
+/* Phase 2: discount code, charges at the centre, what the centre asks, receipts */
+.disc { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.disc .field { margin: 0; }
+.disc-on { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--d-fg); }
+.at-centre { border-top: 1px dashed var(--line-strong); padding-top: 10px; }
+.at-centre ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.at-centre li { display: flex; justify-content: space-between; gap: 12px; }
+.ask { border: 2px solid var(--a-fg, var(--p-fg)); }
+.ask-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ask-compare > div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.ask-compare .new { background: var(--p-bg); }
+.ask-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.ask-acts > * { flex: 1 1 160px; }
+.safety-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.safety-list li { display: flex; justify-content: space-between; gap: 12px; }
+.edit-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.money-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.money-list a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.money-list a:hover { background: var(--surface-2); }
+.money-list .amt { font-weight: 700; text-align: right; }
+.money-list .amt.in { color: var(--d-fg); }
+.receipt { max-width: 640px; }
+.receipt-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.receipt-head img { height: 32px; }
+@media print {
+  .receipt-acts, .back-link { display: none !important; }
+  .receipt { box-shadow: none; border: 0; }
+}
+@media (max-width: 340px) { .ask-compare { grid-template-columns: 1fr; } .disc { grid-template-columns: 1fr; } }
+.note-ideas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: var(--r-pill); padding: 6px 12px; font: 600 13px/1.2 inherit; font-family: inherit; cursor: pointer; min-height: 36px; }
+.chip-btn:hover { background: var(--surface-2); }
+.chip-btn.on { background: var(--p-bg); border-color: var(--p-fg); }
+.safety-q { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.safety-q:last-child { border-bottom: 0; }
+.safety-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.people-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.money-list a > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 340px) { .money-list a { grid-template-columns: 1fr; } .money-list .amt { text-align: left; } }
+
+/* Phase 3: pass, reviews */
+.pass { display: grid; gap: 12px; justify-items: start; }
+.pass-top { display: flex; justify-content: space-between; gap: 12px; width: 100%; align-items: flex-start; flex-wrap: wrap; }
+.pass-ref { font-weight: 800; font-size: 20px; letter-spacing: .04em; }
+.qr { background: #fff; border-radius: 12px; padding: 6px; line-height: 0; border: 1px solid var(--line); }
+.qr svg { width: 168px; height: 168px; max-width: 100%; }
+.stars { display: flex; gap: 2px; margin: 0; color: var(--line-strong); }
+.stars .on, .star-pick .on { color: #E8A317; fill: #E8A317; }
+.star-pick { display: flex; gap: 4px; }
+.star-pick button { border: 0; background: none; padding: 6px; cursor: pointer; color: var(--line-strong); min-width: 44px; min-height: 44px; border-radius: 10px; }
+.star-pick button:focus-visible { outline: 3px solid var(--focus, #1C79D7); }
+.sent summary { cursor: pointer; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.sent-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.sent-list li { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.bk-find { display: flex; align-items: center; gap: 8px; }
+.bk-find input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--text); padding: 10px 0; outline: none; }
+.earlier-toggle { font-size: 14.5px; }
+.bk-find { min-height: 50px; padding: 0 14px; border-radius: var(--r-lg); background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow-1); color: var(--muted); }
+.bk-find:focus-within { border-color: var(--brand); }
+/* Phones: a big code, easy for the front desk to scan (D151) */
+@media (max-width: 759px) {
+  .pass .qr { justify-self: center; padding: 10px; }
+  .pass .qr svg { width: min(72vw, 280px); height: min(72vw, 280px); }
+}
+
+/* Pay on the booking page: the total on the left, the button on the right; stacks on small phones (D164). */
+.pay-now { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.pay-now-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pay-now-t b { font: 800 26px var(--font-display); color: var(--text); letter-spacing: -0.02em; }

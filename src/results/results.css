@@ -1,0 +1,46 @@
+.res-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.res-list > li + li { border-top: 1px solid var(--line); }
+.res { display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none; color: inherit; min-height: 70px; }
+a.res:hover { background: var(--surface-2); }
+.res-ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--p-bg); color: var(--p-fg); flex: none; }
+.res-ic-ready { background: var(--d-bg); color: var(--d-fg); }
+.res-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.res-main b { color: var(--text); }
+.res-main .muted { font-size: 13.5px; }
+.res-new { padding: 3px 9px; border-radius: var(--r-pill); background: var(--badge); color: var(--on-badge); font-size: 12px; font-weight: 800; }
+.report { display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; line-height: 1.6; color: var(--text); border-top: 4px solid transparent; border-image: var(--strip) 1; }
+@media print { .report { box-shadow: none; } .back-link, .more-acts, .banner { display: none !important; } }
+.img-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.img-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.img-list li > span { min-width: 0; overflow-wrap: anywhere; }
+.amend .chip { vertical-align: middle; }
+@media print { .people-pick, .img-list button { display: none !important; } }
+
+/* Results list (D145): new results lead with a photo; the rest are a flat list by month, with what's on the way beside. */
+.results-pg { gap: 30px; }
+.res-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.res-top .lead { margin-top: 6px; }
+.res-fresh { display: grid; gap: 16px; }
+@media (min-width: 900px) { .res-fresh { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); } }
+.res-feature { display: flex; align-items: stretch; border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; text-decoration: none; color: inherit; min-height: 150px; }
+.res-feature-ph { flex: none; width: 38%; max-width: 200px; overflow: hidden; background: var(--surface-2); }
+.res-feature-body { flex: 1; min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.res-feature-t { font: 700 20px/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--text); }
+.res-feature-go { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--text); }
+.res-feature:hover .res-feature-go .icon { transform: translateX(3px); }
+.res-feature-go .icon { transition: transform var(--t-base) var(--ease); }
+.res-cols { display: grid; gap: 30px; align-items: start; }
+@media (min-width: 960px) { .res-cols { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; } .res-coming { position: sticky; top: 96px; } }
+.res-all, .res-coming { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.res-month { display: flex; flex-direction: column; }
+.res-month-h { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: none; padding: 10px 0 2px; }
+.res-flat { list-style: none; margin: 0; padding: 0; }
+.res-flat > li + li { border-top: 1px solid var(--line); }
+.res-row { display: flex; align-items: center; gap: 14px; padding: 14px 6px; text-decoration: none; color: inherit; border-radius: 14px; transition: background var(--t-fast) var(--ease); }
+a.res-row:hover { background: var(--surface); }
+a.res-row:hover .row-chev { transform: translateX(3px); }
+.res-row .row-chev { transition: transform var(--t-base) var(--ease); color: var(--muted); flex: none; }
+.res-th { flex: none; width: 52px; height: 52px; border-radius: 14px; object-fit: cover; background: var(--surface-2); }
+.res-coming .res-ic { border-radius: 50%; }
+/* No photos on results: a drawn icon for the kind of scan (D159). */
+.res-th-ic { display: grid; place-items: center; color: var(--tint-text); background: var(--tint); }

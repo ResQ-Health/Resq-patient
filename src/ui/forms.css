@@ -1,0 +1,28 @@
+/* Date of birth: Day, then Month and Year you can type or pick */
+.dob-row { display: grid; grid-template-columns: 0.8fr 1.5fr 1.25fr; gap: 8px; max-width: 380px; }
+.dob-part { display: flex; flex-direction: column; gap: 4px; }
+.dob-part span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.dob-part input { min-height: 52px; padding: 0 12px; border-radius: var(--r-md); border: 2px solid var(--line-strong); background: var(--surface); color: var(--text); font: 600 17px var(--font-body); text-align: center; font-variant-numeric: tabular-nums; width: 100%; }
+.dob-part input:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 22%, transparent); }
+.field-error .dob-part input { border-color: var(--danger); }
+.combo { position: relative; }
+.combo > label { font-size: 12px; color: var(--muted); font-weight: 600; }
+.combo-box { position: relative; }
+.combo-box input { padding-right: 34px; text-align: left; }
+.combo-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 30px; height: 40px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.combo-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); max-height: 232px; overflow: auto; margin: 0; padding: 6px; list-style: none; background: var(--surface); border-radius: 14px; box-shadow: 0 12px 32px -8px rgba(9, 32, 45, .28), 0 0 0 1px var(--line); min-width: 150px; }
+.combo-list li { padding: 10px 12px; border-radius: 10px; font-size: 15px; color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
+.combo-list li.on, .combo-list li:hover { background: var(--surface-2); }
+.si-phone { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px; }
+.cc { position: relative; min-height: 52px; }
+.cc select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; border: 0; font-size: 16px; }
+.cc-face { height: 100%; display: flex; align-items: center; gap: 8px; border: 2px solid var(--line-strong); border-radius: var(--r-md); padding: 0 10px 0 12px; background: var(--surface); font: 700 15px var(--font-body); color: var(--text); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.cc:hover .cc-face { border-color: var(--text); }
+.cc:focus-within .cc-face { border-color: var(--link); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 22%, transparent); }
+.cc-face .icon { margin-left: auto; color: var(--muted); }
+.cc-fl { width: 24px; height: 16px; border-radius: 3px; flex: none; background: center/cover no-repeat; box-shadow: 0 0 0 1px rgba(9, 32, 45, 0.2); }
+.si-phone-err .cc-face, .si-phone-err input { border-color: var(--danger); }
+.cc-fl-234{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' preserveAspectRatio='none'><rect width='30' height='20' fill='%23008751'/><rect x='10' width='10' height='20' fill='%23fff'/></svg>")}
+.cc-fl-233{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' preserveAspectRatio='none'><rect width='30' height='6.67' fill='%23CE1126'/><rect y='6.67' width='30' height='6.67' fill='%23FCD116'/><rect y='13.33' width='30' height='6.67' fill='%23006B3F'/><path d='M15 6.6l1.2 3.6h3.8l-3.1 2.2 1.2 3.6-3.1-2.2-3.1 2.2 1.2-3.6-3.1-2.2h3.8z' fill='%23000'/></svg>")}
+.cc-fl-27{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' preserveAspectRatio='none'><rect width='30' height='10' fill='%23E03C31'/><rect y='10' width='30' height='10' fill='%23001489'/><path d='M0 0h4.6l10.4 7.4H30v5.2H15L4.6 20H0z' fill='%23fff'/><path d='M0 1.6h2.9l11 8.4-11 8.4H0z' fill='%23007749'/><path d='M0 1.6l11.6 8.4H30' fill='none'/><path d='M0 1.8l8.6 8.2L0 18.2z' fill='%23FFB81C'/><path d='M0 3.9l6 6.1L0 16.1z' fill='%23000'/><path d='M13 7.9H30v4.2H13l-2.4-2.1z' fill='%23007749'/></svg>")}
+.cc-fl-44{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'><rect width='60' height='40' fill='%23012169'/><path d='M0 0L60 40M60 0L0 40' stroke='%23fff' stroke-width='8'/><path d='M0 0L60 40M60 0L0 40' stroke='%23C8102E' stroke-width='3'/><path d='M30 0v40M0 20h60' stroke='%23fff' stroke-width='13'/><path d='M30 0v40M0 20h60' stroke='%23C8102E' stroke-width='8'/></svg>")}
