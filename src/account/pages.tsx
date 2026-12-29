@@ -86,7 +86,7 @@ export function AccountPage() {
   const sex = account.sex ? account.sex : null;
   const area = account.address ? [account.address.area, account.address.city !== account.address.area ? account.address.city : null].filter(Boolean).join(', ') : '';
   const facts: [string, string | null][] = [
-    ['Phone number', formatPhone(account.phone)],
+    ['Phone number', formatPhone(account.phone) || null],
     ['Email', account.email ?? null],
     ['Date of birth', account.dob ? formatDate(account.dob) : null],
     ['Sex', sex],
@@ -195,8 +195,8 @@ export function DetailsPage() {
         <hr className="rule" />
         <section className="stack-sm" aria-label="How we reach you">
           <div className="contact-row">
-            <div><span className="muted small">Phone number</span><b className="tnum">{formatPhone(account.phone)}</b><span className="verified"><Icon name="check" size={13} />Verified · how you sign in</span></div>
-            <Button type="button" size="sm" variant="secondary" onClick={() => navigate('/account/contact?kind=phone')}>Change</Button>
+            <div><span className="muted small">Phone number</span>{account.phone ? (<><b className="tnum">{formatPhone(account.phone)}</b><span className="verified"><Icon name="check" size={13} />Verified · how you sign in</span></>) : <b>Not added</b>}</div>
+            <Button type="button" size="sm" variant="secondary" onClick={() => navigate('/account/contact?kind=phone')}>{account.phone ? 'Change' : 'Add'}</Button>
           </div>
           <div className="contact-row">
             <div><span className="muted small">Email</span><b>{account.email ?? 'Not added'}</b>

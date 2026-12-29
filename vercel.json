@@ -1,9 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "server/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://resq-client.vercel.app/api/$1"
+      "destination": "/api"
     },
     {
       "source": "/((?!assets/|icons/|site/|sw\\.js|push-sw\\.js|workbox-|manifest\\.webmanifest|theme-init\\.js|favicon\\.svg).*)",

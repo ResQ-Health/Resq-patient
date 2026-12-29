@@ -335,7 +335,7 @@ function WayLink({ to, icon, title, sub }: { to: string; icon: MedIconName; titl
 /** Getting ready for the first visit: optional, saved to the profile, so booking asks less (D103, D115). */
 function GetReady({ account }: { account: Account }) {
   const items: { icon: MedIconName; title: string; sub: string; done: boolean; to: string }[] = [
-    { icon: 'phone', title: 'Phone number', sub: 'Verified', done: true, to: '/account/details' },
+    { icon: 'phone', title: 'Phone number', sub: account.phone ? 'Verified' : 'Add a phone number for booking updates', done: Boolean(account.phone), to: account.phone ? '/account/details' : '/account/contact?kind=phone' },
     { icon: 'idcard', title: 'Date of birth and sex', sub: account.dob && account.sex ? 'Added' : 'Centres need these for your scan', done: !!(account.dob && account.sex), to: '/account/details' },
     { icon: 'contact', title: 'Emergency contact', sub: account.emergencyContact ? account.emergencyContact.name : "Who we call if we can't reach you", done: !!account.emergencyContact, to: '/account/details' },
     { icon: 'pin', title: 'Home area', sub: account.address?.area ? `${account.address.area}, ${account.address.city}` : 'So centres near you show first', done: !!account.address?.area || !!account.places?.length, to: account.address?.area ? '/account/places' : '/account/details' },
