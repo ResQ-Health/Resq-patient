@@ -33,9 +33,43 @@ export interface SessionApi {
 
 const Ctx = createContext<SessionApi | null>(null);
 const CHANNEL = 'resq-session';
+const inFlightHandoffs = new Map<string, Promise<void>>();
 
 function looksLikeAccount(v: unknown): v is Account {
   return !!v && typeof v === 'object' && typeof (v as Account).id === 'string' && typeof (v as Account).firstName === 'string';
+}
+
+function extractAccount(payload: unknown): Account | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const obj = payload as Record<string, unknown>;
+  if (looksLikeAccount(obj.account)) return obj.account;
+  const raw = (obj.data && typeof obj.data === 'object' ? obj.data : null) as Record<string, unknown> | null;
+  if (!raw || typeof raw.id !== 'string') return null;
+  const pd = (raw.personal_details && typeof raw.personal_details === 'object' ? raw.personal_details : {}) as Record<string, unknown>;
+  const cd = (raw.contact_details && typeof raw.contact_details === 'object' ? raw.contact_details : {}) as Record<string, unknown>;
+  const fullName = typeof raw.full_name === 'string' ? raw.full_name.trim() : '';
+  const [fn = '', ...lnParts] = fullName ? fullName.split(/\s+/) : [];
+  const firstName = typeof pd.first_name === 'string' && pd.first_name.trim() ? pd.first_name.trim() : fn;
+  const lastName = typeof pd.last_name === 'string' && pd.last_name.trim() ? pd.last_name.trim() : lnParts.join(' ');
+  const phone = typeof raw.phone_number === 'string' && raw.phone_number
+    ? raw.phone_number
+    : typeof cd.phone_number === 'string'
+      ? cd.phone_number
+      : '';
+  const sex = pd.gender === 'Male' || pd.gender === 'Female' ? pd.gender : undefined;
+  const pic = (raw.profile_picture && typeof raw.profile_picture === 'object' ? (raw.profile_picture as Record<string, unknown>).url : null);
+  return {
+    id: raw.id,
+    firstName,
+    lastName,
+    phone,
+    ...(typeof raw.email === 'string' && raw.email ? { email: raw.email } : {}),
+    ...(typeof pd.date_of_birth === 'string' && pd.date_of_birth ? { dob: pd.date_of_birth } : {}),
+    ...(sex ? { sex } : {}),
+    photoUrl: typeof pic === 'string' && pic ? pic : null,
+    emailVerified: Boolean(raw.email_verified),
+    notifications: { reminders: true, whatsapp: false, email: true, push: true },
+  };
 }
 
 /** Remembers where to go after sign-in. Only paths inside the portal are kept. */
@@ -86,7 +120,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     write(LEGACY_KEYS.token, token);
     resetUnauthorizedLatch();
     const me = await api('GET /auth/me');
-    establish(token, me.account);
+    const account = extractAccount(me);
+    if (!account) throw new Error('Account profile missing from /auth/me response.');
+    establish(token, account);
   }, [establish]);
 
   const refresh = useCallback(async () => {
@@ -102,8 +138,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try {
       const me = await api('GET /auth/me');
       if (stale()) return;
-      write(LEGACY_KEYS.user, JSON.stringify(me.account));
-      setState({ status: 'signed-in', account: me.account, confirmed: true });
+      const account = extractAccount(me);
+      if (!account) {
+        if (looksLikeAccount(cached)) setState({ status: 'signed-in', account: cached, confirmed: false });
+        else setState({ status: 'signed-out' });
+        return;
+      }
+      write(LEGACY_KEYS.user, JSON.stringify(account));
+      setState({ status: 'signed-in', account, confirmed: true });
     } catch (err) {
       if (stale()) return;
       if (err instanceof ApiFailure && (err.status === 401 || err.status === 403)) {
@@ -121,8 +163,25 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const exchangeHandoff = useCallback(async (code: string) => {
-    const res = await api('POST /auth/handoff/exchange', { body: { code } });
-    await establishToken(res.data.token);
+    const trimmed = code.trim();
+    const existing = inFlightHandoffs.get(trimmed);
+    if (existing) return existing;
+
+    const job = (async () => {
+      const res = await api('POST /auth/handoff/exchange', { body: { code: trimmed } });
+      const token = res.data?.token ?? (res as unknown as { token?: string }).token;
+      if (!token) throw new Error('Missing token from handoff exchange');
+      await establishToken(token);
+    })().finally(() => {
+      window.setTimeout(() => {
+        if (inFlightHandoffs.get(trimmed) === job) {
+          inFlightHandoffs.delete(trimmed);
+        }
+      }, 2000);
+    });
+
+    inFlightHandoffs.set(trimmed, job);
+    return job;
   }, [establishToken]);
 
   const goSignIn = useCallback((returnTo?: string, signupRef?: string) => {
