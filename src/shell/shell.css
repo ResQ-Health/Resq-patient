@@ -1,6 +1,7 @@
 /* Phone first. A tab bar under 900 px; from 900 the top bar carries the places. */
 .shell { min-height: 100dvh; display: flex; flex-direction: column; }
 .main { flex: 1; min-width: 0; outline: none; }
+.with-tabs:not(.bare) .main { padding-bottom: var(--tabbar-h); }
 
 .topbar {
   position: sticky; top: 0; z-index: 40;

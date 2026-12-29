@@ -324,7 +324,7 @@ export function BookPage() {
                 <div><dt>Name</dt><dd>{d.first} {d.last}</dd></div>
                 <div><dt>Date of birth</dt><dd>{formatDate(d.dob)}</dd></div>
                 <div><dt>Sex</dt><dd>{d.sex}</dd></div>
-                <div><dt>Phone number</dt><dd>{formatPhone(account?.phone ?? '')}</dd></div>
+                <div><dt>Phone number</dt><dd>{formatPhone(account?.phone ?? '') || 'Not added'}</dd></div>
               </dl>
               <button type="button" className="link-btn view-change" onClick={() => setMeEdit(true)}>Change</button>
             </div>
@@ -339,7 +339,7 @@ export function BookPage() {
             <Segmented full label="Sex" value={d.sex || ('' as Sex)} onChange={(v) => setD({ ...d, sex: v })} options={[{ value: 'Female', label: 'Female' }, { value: 'Male', label: 'Male' }]} />
             {errors.sex ? <p className="field-err" role="alert">{errors.sex}</p> : <p className="field-hint">The centre needs this for the scan.</p>}
           </div>
-          {usingMe ? <p className="muted small">Updates go to {formatPhone(account?.phone ?? '')}. Changes to your details save to your profile.</p> : null}
+          {usingMe ? <p className="muted small">{account?.phone ? `Updates go to ${formatPhone(account.phone)}. ` : account?.email ? `Updates go to ${account.email}. ` : ''}Changes to your details save to your profile.</p> : null}
           </>}
           {usingMe ? null : (
             <div className="form-grid">
@@ -455,7 +455,7 @@ export function BookPage() {
               <div><dt>Name</dt><dd>{fixedPerson ? `${fixedPerson.firstName} ${fixedPerson.lastName}` : `${d.first} ${d.last}`.trim()}</dd></div>
               {(fixedPerson?.dob ?? d.dob) ? <div><dt>Date of birth</dt><dd>{formatDate(fixedPerson?.dob ?? d.dob)}</dd></div> : null}
               {(fixedPerson?.sex ?? d.sex) ? <div><dt>Sex</dt><dd>{fixedPerson?.sex ?? d.sex}</dd></div> : null}
-              {usingMe ? <div><dt>Phone number</dt><dd>{formatPhone(account?.phone ?? '')}</dd></div> : d.phone ? <div><dt>Phone number</dt><dd>{d.dial} {d.phone}</dd></div> : null}
+              {usingMe ? <div><dt>Phone number</dt><dd>{formatPhone(account?.phone ?? '') || 'Not added'}</dd></div> : d.phone ? <div><dt>Phone number</dt><dd>{d.dial} {d.phone}</dd></div> : null}
               {!signedIn && who === 'other' && you.phone ? <div><dt>Updates to</dt><dd>{joinName(you.name)} · {you.dial} {you.phone}</dd></div> : null}
             </ReviewBlock>
             <ReviewBlock title="Request letter" onChange={() => changeAt('sec-letter')} action={letter || resqLetter ? 'Change' : 'Add'} body={letter ? <div className="rv-letter"><LetterThumb file={letter} /><span><b>{letter.name}</b><span className="muted small">{Math.max(1, Math.round(letter.size / 1024))} KB · the centre sees it</span></span></div>

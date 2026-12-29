@@ -54,6 +54,8 @@ describe('matching a visit', () => {
   it('titles read the way people talk', () => {
     expect(visitTitle({ scanType: 'MRI Scan', bodyParts: ['Knee'] })).toBe('MRI scan of the knee');
     expect(visitTitle({ scanType: 'Lab test', bodyParts: ['Full blood count'] })).toBe('Full blood count');
+    expect(visitTitle({ scanType: 'Ultrasound', bodyParts: ['Pregnancy'] })).toBe('Pregnancy ultrasound');
+    expect(visitTitle({ scanType: 'Mammogram', bodyParts: ['Both breasts'] })).toBe('Mammogram (both breasts)');
   });
 });
 

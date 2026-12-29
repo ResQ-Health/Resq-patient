@@ -181,6 +181,14 @@ export function shortScan(scanType: string): string {
 /** "MRI scan of the brain", "CT scan of the chest and abdomen", "Full blood count". */
 export function visitTitle(scan: { scanType: string; bodyParts: string[]; contrast?: string | null }): string {
   if (/lab|screening/i.test(scan.scanType)) return scan.bodyParts.join(', ') || scan.scanType;
+  if (/ultrasound/i.test(scan.scanType) && scan.bodyParts.length === 1 && /^pregnancy$/i.test(scan.bodyParts[0]!)) {
+    return 'Pregnancy ultrasound';
+  }
+  if (/mammo/i.test(scan.scanType) && scan.bodyParts.length === 1) {
+    const p = scan.bodyParts[0]!;
+    if (/^both breasts$/i.test(p)) return 'Mammogram (both breasts)';
+    if (/^(left|right) breast$/i.test(p)) return `${p} mammogram`;
+  }
   const parts = scan.bodyParts.map((p) => p.toLowerCase());
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0] ?? '';
   const base = list ? `${shortScan(scan.scanType)} of the ${list}` : shortScan(scan.scanType);
