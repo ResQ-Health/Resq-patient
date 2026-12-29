@@ -72,7 +72,7 @@ export function ConsultPage() {
       </header>
       <form className="card pad stack" onSubmit={(x) => { x.preventDefault(); void send(); }} noValidate>
         <NameFields value={f.name} onChange={(n) => setF({ ...f, name: n })} errors={e} auto />
-        <PhoneField label="Phone number" dial={f.dial} onDial={(v) => setF({ ...f, dial: v })} value={f.phone} onChange={(v) => setF({ ...f, phone: v })} error={e.phone} autoComplete="tel-national" hint={account && !f.phone ? `Leave empty to use ${account.phone}.` : 'The doctor calls this number.'} optional={!!account} />
+        <PhoneField label="Phone number" dial={f.dial} onDial={(v) => setF({ ...f, dial: v })} value={f.phone} onChange={(v) => setF({ ...f, phone: v })} error={e.phone} autoComplete="tel-national" hint={account?.phone ? `Leave empty to use ${account.phone}.` : 'The doctor calls this number.'} optional={!!account?.phone} />
         <TextField label="Email" optional type="email" value={f.email} onChange={(x) => setF({ ...f, email: x.target.value })} autoComplete="email" hint="For a copy of the letter." />
         <label className={`field${e.concern ? ' field-error' : ''}`}>
           <span className="field-label">What's going on?</span>

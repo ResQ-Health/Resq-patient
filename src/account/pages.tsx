@@ -260,12 +260,13 @@ export function ContactPage() {
     try { setSentTo((await api('POST /auth/me/contact/code', { body: { kind, value: target } })).sentTo); setDest(target); }
     catch (e) { setErr(describeProblem(e).detail); } finally { setBusy(false); }
   }
-  const title = kind === 'phone' ? 'Change your phone number' : verifyOnly ? 'Verify your email' : account.email ? 'Change your email' : 'Add your email';
+  const hasPhone = Boolean(account.phone);
+  const title = kind === 'phone' ? (hasPhone ? 'Change your phone number' : 'Add your phone number') : verifyOnly ? 'Verify your email' : account.email ? 'Change your email' : 'Add your email';
   return (
     <div className="page page-narrow">
       <Back to="/account/details" label="Personal information" />
       <h1 className="display page-title" tabIndex={-1}>{title}</h1>
-      <p className="lead">{kind === 'phone' ? "We'll text a code to the new number. Your bookings, results and history stay with you." : verifyOnly ? 'Enter the code we email you. Verified, it receives receipts, and bookings made with it can come into your account.' : "We'll email a code to the new address. Nothing changes until you enter it."}</p>
+      <p className="lead">{kind === 'phone' ? (hasPhone ? "We'll text a code to the new number. Your bookings, results and history stay with you." : "We'll text a code to confirm your phone number so centres can reach you with booking updates.") : verifyOnly ? 'Enter the code we email you. Verified, it receives receipts, and bookings made with it can come into your account.' : "We'll email a code to the new address. Nothing changes until you enter it."}</p>
       <div className="card pad stack">
         {sentTo ? (
           <CodeStep sentTo={sentTo} cta="Confirm" onResend={() => api('POST /auth/me/contact/code', { body: { kind, value: dest } })} onChange={verifyOnly ? undefined : () => setSentTo('')}
@@ -277,7 +278,7 @@ export function ContactPage() {
         ) : verifyOnly ? null : (
           <form className="stack" onSubmit={(e) => { e.preventDefault(); void send(); }}>
             {kind === 'phone'
-              ? <PhoneField label="New phone number" dial={dial} onDial={setDial} value={value} onChange={setValue} error={err || undefined} />
+              ? <PhoneField label={hasPhone ? 'New phone number' : 'Phone number'} dial={dial} onDial={setDial} value={value} onChange={setValue} error={err || undefined} />
               : <TextField label="New email" type="email" value={value} onChange={(e) => setValue(e.target.value)} error={err || undefined} autoComplete="email" />}
             <Button type="submit" variant="primary" loading={busy}>{kind === 'phone' ? 'Text me a code' : 'Email me a code'}</Button>
           </form>
@@ -369,7 +370,7 @@ export function SecurityPage() {
       <Back to="/account" label="Account" />
       <h1 className="display page-title" tabIndex={-1}>Login and security</h1>
       <List label="Signing in">
-        <ListRow leading={<Icon name="phone" />} title="Phone number" subtitle={`${formatPhone(account.phone)} · a code each time`} to="/account/contact?kind=phone" />
+        <ListRow leading={<Icon name="phone" />} title="Phone number" subtitle={account.phone ? `${formatPhone(account.phone)} · a code each time` : 'Add a phone number for SMS codes and updates'} to="/account/contact?kind=phone" />
         <ListRow leading={<Icon name="lock" />} title={account.hasPassword ? 'Change password' : 'Set a password'} subtitle={account.hasPassword ? 'Sign in with your phone or email and password' : 'Optional. Sign in without waiting for a code.'} onClick={() => setOpen(true)} />
       </List>
       <section className="card pad stack-sm">
