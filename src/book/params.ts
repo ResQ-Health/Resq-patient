@@ -31,7 +31,7 @@ export function readNeed(p: URLSearchParams, booking?: Booking | null): Need {
   const body = p.get('body')?.trim();
   const parts = p.get('parts') ? splitList(p.get('parts')) : body ? [WEB_BODY[body.toLowerCase()] ?? body] : [];
   const loc = p.get('area') ?? p.get('location')?.trim();
-  const area = loc && !/^(all|my current location|lagos)$/i.test(loc) ? loc : undefined;
+  const area = loc && !/^(all|my current location)$/i.test(loc) ? loc : undefined;
   return { type: type ?? undefined, parts, contrast: C_IN[p.get('contrast') ?? ''], area, at: readAt(p) };
 }
 
